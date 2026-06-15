@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - 1:64 Garage</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">1:64 GARAGE</div>
+        <div class="menu-btn" id="menuBtn">☰</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="Servicios.html">Servicios</a></li>
+            <li><a href="Galeria.html">Galeria</a></li>
+            <li><a href="Contactos.html">Contactame</a></li>
+            <li><a href="acerca de.html">Acerca de</a></li>
+        </ul>
+    </nav>
+
+    <div class="carrusel-container">
+        <div class="carrusel" id="carrusel">
+            <div class="carrusel-slides" id="carruselSlides">
+                <div class="carrusel-slide">
+                    <img src="imagenes/hwbasic.jpg" alt="Hot Wheels Basic">
+                    <div class="carrusel-texto">
+                        <h2>Hot Wheels Basic</h2>
+                        <p>Los clásicos que empezaron todo</p>
+                    </div>
+                </div>
+                <div class="carrusel-slide">
+                    <img src="imagenes/hwpremium.jpg" alt="Hot Wheels Premium">
+                    <div class="carrusel-texto">
+                        <h2>Hot Wheels Premium</h2>
+                        <p>Más detalle y llantas de goma</p>
+                    </div>
+                </div>
+                <div class="carrusel-slide">
+                    <img src="imagenes/Roxyminigt.webp" alt="Mini GT">
+                    <div class="carrusel-texto">
+                        <h2>Mini GT</h2>
+                        <p>Detalle y calidad en escala 1:64</p>
+                    </div>
+                </div>
+                <div class="carrusel-slide">
+                    <img src="imagenes/poprace.jpg" alt="Pop Race">
+                    <div class="carrusel-texto">
+                        <h2>Pop Race</h2>
+                        <p>Pasión por los JDM</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carrusel-btn carrusel-prev" id="prevBtn">❮</button>
+            <button class="carrusel-btn carrusel-next" id="nextBtn">❯</button>
+        </div>
+        <div class="carrusel-dots" id="carruselDots"></div>
+    </div>
+
+    <main class="container">
+        <h1>Mis Autos Destacados</h1>
+        <div class="cards-container">
+            <div class="card">
+                <img src="imagenes/hwbasic.jpg" alt="Hot Wheels Basic">
+                <h3>Hot Wheels Basic</h3>
+                <p>Los coleccionables más icónicos. Desde 1968, la marca que todo coleccionista conoce.</p>
+                <button class="btn" data-modal="Hot Wheels Basic">Ver más</button>
+            </div>
+            <div class="card">
+                <img src="imagenes/hwpremium.jpg" alt="Hot Wheels Premium">
+                <h3>Hot Wheels Premium</h3>
+                <p>Llantas de goma y más detalles. Ideal para cazar ediciones especiales.</p>
+                <button class="btn" data-modal="Hot Wheels Premium">Ver más</button>
+            </div>
+            <div class="card">
+                <img src="imagenes/Roxyminigt.webp" alt="Mini GT">
+                <h3>Mini GT</h3>
+                <p>Detalle increíble en 1:64. Espejos, faros y llantas con gran realismo.</p>
+                <button class="btn" data-modal="Mini GT">Ver más</button>
+            </div>
+            <div class="card">
+                <img src="imagenes/poprace.jpg" alt="Pop Race">
+                <h3>Pop Race</h3>
+                <p>Especialistas en JDM. Calidad superior y acabados increíbles.</p>
+                <button class="btn" data-modal="Pop Race">Ver más</button>
+            </div>
+        </div>
+    </main>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" id="closeModal">&times;</span>
+            <h2 id="modalTitulo"></h2>
+            <p id="modalTexto"></p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 1:64 Garage - Coleccionismo a escala</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

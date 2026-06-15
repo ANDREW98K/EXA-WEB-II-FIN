@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - 1:64 Garage</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">1:64 GARAGE</div>
+        <div class="menu-btn" id="menuBtn">☰</div>
+        <ul class="nav-links" id="navLinks">
+             <li><a href="index.html">Inicio</a></li>
+            <li><a href="Servicios.html">Servicios</a></li>
+            <li><a href="Galeria.html">Galeria</a></li>
+            <li><a href="Contactos.html">Contactame</a></li>
+            <li><a href="acerca de.html">Acerca de</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h1>Contacto</h1>
+        
+        <div class="contacto-container">
+            <div class="contacto-info">
+                <p>¿Tienes alguna recomendación? ¿Quieres que reseñe algún auto en específico? Escríbeme.</p>
+                <p>Respodo en menos de 48 horas.</p>
+            </div>
+
+            <form id="contactoForm" class="contacto-form">
+                <div class="form-group">
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Tu nombre">
+                    <div class="error" id="errorNombre"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com">
+                    <div class="error" id="errorEmail"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..."></textarea>
+                    <div class="error" id="errorMensaje"></div>
+                </div>
+
+                <button type="submit" class="btn-enviar">Enviar mensaje</button>
+            </form>
+
+            <div id="mensajeExito" class="mensaje-exito" style="display: none;">
+                <p>Mensaje enviado correctamente. Gracias por contactarme.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 1:64 Garage - Coleccionismo a escala</p>
+    </footer>
+
+    <script>
+        document.getElementById('contactoForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            let valido = true;
+            
+            const nombre = document.getElementById('nombre');
+            const email = document.getElementById('email');
+            const mensaje = document.getElementById('mensaje');
+            
+            const errorNombre = document.getElementById('errorNombre');
+            const errorEmail = document.getElementById('errorEmail');
+            const errorMensaje = document.getElementById('errorMensaje');
+            
+            errorNombre.textContent = '';
+            errorEmail.textContent = '';
+            errorMensaje.textContent = '';
+            
+            if (nombre.value.trim() === '') {
+                errorNombre.textContent = 'El nombre es obligatorio';
+                valido = false;
+            } else if (nombre.value.trim().length < 3) {
+                errorNombre.textContent = 'El nombre debe tener al menos 3 caracteres';
+                valido = false;
+            }
+            
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (email.value.trim() === '') {
+                errorEmail.textContent = 'El correo es obligatorio';
+                valido = false;
+            } else if (!emailRegex.test(email.value.trim())) {
+                errorEmail.textContent = 'Ingresa un correo válido (ejemplo@correo.com)';
+                valido = false;
+            }
+            
+            if (mensaje.value.trim() === '') {
+                errorMensaje.textContent = 'El mensaje no puede estar vacío';
+                valido = false;
+            } else if (mensaje.value.trim().length < 10) {
+                errorMensaje.textContent = 'El mensaje debe tener al menos 10 caracteres';
+                valido = false;
+            }
+            
+            if (valido) {
+                document.getElementById('contactoForm').style.display = 'none';
+                document.getElementById('mensajeExito').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
